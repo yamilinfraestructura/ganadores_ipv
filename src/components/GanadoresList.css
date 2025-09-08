@@ -1,0 +1,400 @@
+.ganadores-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #004E89 0%, #FF6B35 100%);
+  padding: 0;
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-ipv {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.title-text h1 {
+  color: #004E89;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+.title-text h2 {
+  color: #FF6B35;
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 2px 0 0 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+.institution-info {
+  margin-top: 8px;
+}
+
+.institution-info p {
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin: 0;
+  font-style: italic;
+  text-align: center;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info {
+  text-align: right;
+}
+
+.user-name {
+  display: block;
+  color: #004E89;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.user-barrio {
+  display: block;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.logout-button {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background: #c0392b;
+  transform: translateY(-1px);
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.stats-section {
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #004E89;
+  margin-bottom: 8px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ganadores-section {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  color: #004E89;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0 0 25px 0;
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+}
+
+.ganadores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.no-winners {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.no-winners-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.no-winners p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+.no-winners-subtitle {
+  font-size: 1rem !important;
+  color: #999 !important;
+  font-weight: 400 !important;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.no-results-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.no-results p {
+  font-size: 1.1rem;
+  margin: 10px 0 20px 0;
+  font-weight: 500;
+}
+
+.no-results .clear-filters-btn {
+  background: #004E89;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.no-results .clear-filters-btn:hover {
+  background: #003d6b;
+  transform: translateY(-1px);
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: white;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: white;
+  text-align: center;
+}
+
+.retry-button {
+  background: white;
+  color: #004E89;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+  background: #f8f9fa;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .logo-ipv {
+    height: 40px;
+  }
+  
+  .title-text h1 {
+    font-size: 1.8rem;
+  }
+  
+  .title-text h2 {
+    font-size: 0.9rem;
+  }
+  
+  .institution-info p {
+    font-size: 0.7rem;
+  }
+  
+  .user-section {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .user-info {
+    text-align: center;
+  }
+  
+  .main-content {
+    padding: 20px 15px;
+  }
+  
+  .ganadores-section {
+    padding: 20px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+  
+  .stat-card {
+    padding: 15px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 8px 0;
+  }
+  
+  .logo-ipv {
+    height: 35px;
+  }
+  
+  .title-text h1 {
+    font-size: 1.6rem;
+  }
+  
+  .title-text h2 {
+    font-size: 0.85rem;
+  }
+  
+  .institution-info p {
+    font-size: 0.65rem;
+  }
+  
+  .main-content {
+    padding: 15px 10px;
+  }
+  
+  .ganadores-section {
+    padding: 15px;
+    border-radius: 15px;
+  }
+  
+  .section-title {
+    font-size: 1.3rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .stat-card {
+    padding: 12px;
+  }
+  
+  .stat-number {
+    font-size: 1.8rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+  }
+}

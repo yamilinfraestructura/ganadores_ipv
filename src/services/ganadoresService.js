@@ -1,0 +1,144 @@
+import { collection, query, orderBy, onSnapshot, limit, getDocs } from 'firebase/firestore';
+import { db } from './firebase';
+import { readingLimitService } from './readingLimitService';
+
+// Cache para evitar re-renderizados innecesarios
+let lastGanadores = [];
+let lastCallback = null;
+
+// Función para obtener ganadores en tiempo real con optimizaciones y control de límites
+export const suscribirseAGanadores = (callback, maxResults = 100) => {
+  try {
+    // Verificar límites de lectura antes de hacer la consulta
+    const limitCheck = readingLimitService.canRead();
+    
+    if (!limitCheck.allowed) {
+      // Si no se puede leer, devolver error con información del límite
+      callback([], { error: true, limitInfo: limitCheck });
+      return () => {};
+    }
+
+    const ganadoresRef = collection(db, 'ganadores');
+    // Limitar resultados para mejorar performance
+    const q = query(
+      ganadoresRef, 
+      orderBy('timestamp', 'desc'),
+      limit(maxResults)
+    );
+    
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      // Registrar la lectura
+      readingLimitService.recordReading();
+      
+      const ganadores = [];
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        ganadores.push({
+          id: doc.id,
+          ...data,
+          // Asegurar que timestamp esté disponible
+          timestamp: data.timestamp || data.fecha || new Date()
+        });
+      });
+      
+      // Solo actualizar si hay cambios reales
+      if (JSON.stringify(ganadores) !== JSON.stringify(lastGanadores)) {
+        lastGanadores = ganadores;
+        lastCallback = callback;
+        callback(ganadores);
+      }
+    }, (error) => {
+      console.error('Error obteniendo ganadores:', error);
+      callback([], { error: true, message: 'Error de conexión' });
+    });
+
+    return unsubscribe;
+  } catch (error) {
+    console.error('Error suscribiéndose a ganadores:', error);
+    return () => {};
+  }
+};
+
+// Función para obtener ganadores por barrio (optimizada)
+export const suscribirseAGanadoresPorBarrio = (barrio, callback) => {
+  try {
+    const ganadoresRef = collection(db, 'ganadores');
+    const q = query(
+      ganadoresRef, 
+      orderBy('timestamp', 'desc'),
+      limit(50) // Limitar para mejor performance
+    );
+    
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const ganadores = [];
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        if (data.barrio === barrio) {
+          ganadores.push({
+            id: doc.id,
+            ...data,
+            timestamp: data.timestamp || data.fecha || new Date()
+          });
+        }
+      });
+      callback(ganadores);
+    }, (error) => {
+      console.error('Error obteniendo ganadores por barrio:', error);
+      callback([]);
+    });
+
+    return unsubscribe;
+  } catch (error) {
+    console.error('Error suscribiéndose a ganadores por barrio:', error);
+    return () => {};
+  }
+};
+
+// Función para obtener estadísticas de ganadores (una sola vez)
+export const obtenerEstadisticasGanadores = async () => {
+  try {
+    const ganadoresRef = collection(db, 'ganadores');
+    const q = query(ganadoresRef, orderBy('timestamp', 'desc'), limit(100));
+    
+    const querySnapshot = await getDocs(q);
+    const estadisticas = {
+      total: 0,
+      porBarrio: {},
+      porGrupo: {},
+      ultimoGanador: null
+    };
+    
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      estadisticas.total++;
+      
+      // Contar por barrio
+      if (data.barrio) {
+        estadisticas.porBarrio[data.barrio] = (estadisticas.porBarrio[data.barrio] || 0) + 1;
+      }
+      
+      // Contar por grupo
+      if (data.grupo) {
+        estadisticas.porGrupo[data.grupo] = (estadisticas.porGrupo[data.grupo] || 0) + 1;
+      }
+      
+      // Último ganador
+      if (!estadisticas.ultimoGanador) {
+        estadisticas.ultimoGanador = {
+          id: doc.id,
+          ...data
+        };
+      }
+    });
+    
+    return estadisticas;
+  } catch (error) {
+    console.error('Error obteniendo estadísticas:', error);
+    return {
+      total: 0,
+      porBarrio: {},
+      porGrupo: {},
+      ultimoGanador: null
+    };
+  }
+};
