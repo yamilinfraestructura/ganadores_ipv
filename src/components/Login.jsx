@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { verificarDNI } from '../services/authService';
 import { formatDNIWithDots, cleanDNI, validateDNI } from '../utils/dniUtils';
 import { attemptLimitService } from '../services/attemptLimitService';
+import logoIPV from '../assets/logo_ipv.png';
 import './Login.css';
 
 const Login = ({ onLoginSuccess }) => {
@@ -72,8 +73,16 @@ const Login = ({ onLoginSuccess }) => {
     <div className="login-container">
       <div className="login-card">
         <div className="login-header">
-          <h1>Sorteo IPV</h1>
-          <h2>San Juan 2025</h2>
+          <div className="logo-container">
+            <img src={logoIPV} alt="Logo IPV" className="logo-ipv" />
+            <div className="title-text">
+              <h1>Sorteo IPV</h1>
+              <h2>San Juan - Septiembre 2025</h2>
+            </div>
+          </div>
+          <div className="institution-info">
+            <p>Servicio Desarrollado por la Dirección de TICs - Ministerio de Infraestructura, Agua y Energía</p>
+          </div>
         </div>
         
         <form onSubmit={handleSubmit} className="login-form">

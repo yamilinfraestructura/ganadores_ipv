@@ -4,7 +4,8 @@ import GanadorCard from './GanadorCard';
 import Filters from './Filters';
 import ReadingLimitStatus from './ReadingLimitStatus';
 import ReadingLimitModal from './ReadingLimitModal';
-import ExportButton from './ExportButton';
+// import ExportButton from './ExportButton';
+import CacheStats from './CacheStats';
 import logoIPV from '../assets/logo_ipv.png';
 import './GanadoresList.css';
 
@@ -148,10 +149,22 @@ const GanadoresList = ({ participante, onLogout }) => {
           </div>
         </div>
 
-        <ExportButton ganadores={ganadores} />
+        {/* <ExportButton ganadores={ganadores} /> */}
 
         <div className="ganadores-section">
           <h3 className="section-title">Ganadores del Sorteo</h3>
+          
+          {ganadores.length >= 344 && (
+            <div className="sorteo-completado-banner">
+              <div className="banner-content">
+                <div className="banner-icon">🎉</div>
+                <div className="banner-text">
+                  <h4>¡Sorteo Completado!</h4>
+                  <p>Se han completado los 344 ganadores del sorteo</p>
+                </div>
+              </div>
+            </div>
+          )}
           
           {ganadores.length > 0 && (
             <Filters
@@ -202,6 +215,8 @@ const GanadoresList = ({ participante, onLogout }) => {
         onClose={() => setLimitModal({ isOpen: false, info: null })}
         limitInfo={limitModal.info}
       />
+      
+      <CacheStats />
     </div>
   );
 };

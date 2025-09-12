@@ -1,0 +1,174 @@
+/* Estilos para el componente de estadísticas de rendimiento */
+.performance-stats {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  max-width: 300px;
+}
+
+.stats-toggle {
+  width: 100%;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #004E89 0%, #FF6B35 100%);
+  color: white;
+  border: none;
+  border-radius: 12px 12px 0 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stats-toggle:hover {
+  background: linear-gradient(135deg, #003d6b 0%, #e55a2b 100%);
+  transform: translateY(-1px);
+}
+
+.stats-content {
+  padding: 16px;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stats-section {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.stats-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.stats-section h4 {
+  margin: 0 0 8px 0;
+  color: #004E89;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 0.85rem;
+}
+
+.stat-item span:first-child {
+  color: #666;
+  font-weight: 500;
+}
+
+.stat-item span:last-child {
+  color: #333;
+  font-weight: 600;
+}
+
+.online {
+  color: #28a745 !important;
+}
+
+.offline {
+  color: #dc3545 !important;
+}
+
+.stats-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-cache {
+  background: #dc3545;
+  color: white;
+}
+
+.clear-cache:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+}
+
+.refresh {
+  background: #17a2b8;
+  color: white;
+}
+
+.refresh:hover {
+  background: #138496;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .performance-stats {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+  
+  .stats-content {
+    padding: 12px;
+  }
+  
+  .stats-actions {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .performance-stats {
+    bottom: 5px;
+    right: 5px;
+    left: 5px;
+  }
+  
+  .stats-toggle {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  
+  .stats-content {
+    padding: 10px;
+  }
+  
+  .stat-item {
+    font-size: 0.8rem;
+  }
+}

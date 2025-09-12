@@ -13,19 +13,24 @@ const Filters = ({
   // Obtener grupos únicos de los ganadores
   const grupos = [...new Set(ganadores.map(g => g.grupo).filter(Boolean))].sort();
 
+  // Verificar si está viendo en vivo (sin filtros)
+  const isViewingLive = !selectedBarrio && !selectedGrupo;
+
   return (
     <div className="filters-container">
       <div className="filters-header">
         <h4>Filtros</h4>
-        <button 
-          onClick={() => {
-            onBarrioChange('');
-            onGrupoChange('');
-          }}
-          className="clear-filters-btn"
-        >
-          Limpiar Filtros
-        </button>
+        {!isViewingLive && (
+          <button 
+            onClick={() => {
+              onBarrioChange('');
+              onGrupoChange('');
+            }}
+            className="clear-filters-btn"
+          >
+            🔄 Ver en VIVO
+          </button>
+        )}
       </div>
       
       <div className="filters-row">
@@ -35,9 +40,11 @@ const Filters = ({
             id="barrio-filter"
             value={selectedBarrio}
             onChange={(e) => onBarrioChange(e.target.value)}
-            className="filter-select"
+            className={`filter-select ${isViewingLive ? 'live-mode' : ''}`}
           >
-            <option value="">Todos los barrios</option>
+            <option value="" className="live-option">
+              🔴 Ver en VIVO
+            </option>
             {barrios.map(barrio => (
               <option key={barrio} value={barrio}>
                 {barrio}
@@ -52,9 +59,11 @@ const Filters = ({
             id="grupo-filter"
             value={selectedGrupo}
             onChange={(e) => onGrupoChange(e.target.value)}
-            className="filter-select"
+            className={`filter-select ${isViewingLive ? 'live-mode' : ''}`}
           >
-            <option value="">Todos los grupos</option>
+            <option value="" className="live-option">
+              🔴 Ver en VIVO
+            </option>
             {grupos.map(grupo => (
               <option key={grupo} value={grupo}>
                 Grupo {grupo}
@@ -63,6 +72,13 @@ const Filters = ({
           </select>
         </div>
       </div>
+      
+      {isViewingLive && (
+        <div className="live-indicator">
+          <div className="live-dot"></div>
+          <span>Transmisión en VIVO - Todos los ganadores</span>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Reglas para la colección 'participantes'
+    match /participantes/{participanteId} {
+      // Solo permitir lectura (no escritura desde el cliente)
+      allow read: if true;
+      // No permitir escritura desde el cliente (solo desde admin)
+      allow write: if false;
+    }
+    
+    // Reglas para la colección 'ganadores'
+    match /ganadores/{ganadorId} {
+      // Solo permitir lectura (no escritura desde el cliente)
+      allow read: if true;
+      // No permitir escritura desde el cliente (solo desde admin)
+      allow write: if false;
+    }
+    
+    // Denegar acceso a cualquier otra colección
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

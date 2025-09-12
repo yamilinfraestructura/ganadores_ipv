@@ -29,20 +29,50 @@
   }
 }
 
-.login-header h1 {
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.logo-ipv {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.title-text h1 {
   color: #004E89;
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 700;
-  margin: 0 0 10px 0;
+  margin: 0 0 5px 0;
   font-family: 'Roboto', sans-serif;
 }
 
-.login-header h2 {
+.title-text h2 {
   color: #FF6B35;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 400;
-  margin: 0 0 30px 0;
+  margin: 0;
   font-family: 'Roboto', sans-serif;
+}
+
+.institution-info {
+  margin-bottom: 25px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #004E89;
+}
+
+.institution-info p {
+  color: #666;
+  font-size: 0.85rem;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.4;
 }
 
 .login-form {
@@ -144,11 +174,24 @@
     margin: 10px;
   }
   
-  .login-header h1 {
-    font-size: 2rem;
+  .logo-container {
+    flex-direction: column;
+    gap: 10px;
   }
   
-  .login-header h2 {
+  .logo-ipv {
+    height: 50px;
+  }
+  
+  .title-text h1 {
+    font-size: 1.8rem;
+  }
+  
+  .title-text h2 {
     font-size: 1rem;
+  }
+  
+  .institution-info p {
+    font-size: 0.8rem;
   }
 }

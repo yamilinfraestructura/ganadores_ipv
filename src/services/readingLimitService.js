@@ -1,16 +1,15 @@
 // Servicio para controlar las lecturas a Firestore según horarios y límites
-import { formatDNIWithDots } from '../utils/dniUtils';
 
 class ReadingLimitService {
   constructor() {
     this.limits = {
       // Límites por período - CONFIGURACIÓN DE PRODUCCIÓN
-      morning: { limit: 300000, start: '10:00', end: '13:00' },
-      afternoon: { limit: 700000, start: '13:00', end: '16:00' }
+      morning: { limit: 800000, start: '08:00', end: '13:00' },
+      afternoon: { limit: 500000, start: '13:00', end: '16:00' }
     };
     
     this.totalLimit = 1300000;
-    this.eventDate = new Date('2025-09-25T16:00:00');
+    this.eventDate = new Date('2025-09-25T17:00:00');
     
     // Claves para localStorage
     this.storageKeys = {
@@ -95,7 +94,7 @@ class ReadingLimitService {
       return {
         allowed: false,
         reason: 'waiting_period',
-        message: `Esperando al período ${nextPeriod === 'morning' ? 'matutino (10:00)' : 'vespertino (13:00)'}`,
+        message: `Esperando al período ${nextPeriod === 'morning' ? 'matutino (08:00)' : 'vespertino (13:00)'}`,
         nextPeriod: nextPeriod
       };
     }
@@ -170,7 +169,7 @@ class ReadingLimitService {
     
     if (currentPeriod === 'waiting') {
       const nextPeriod = this.getNextPeriod();
-      const nextTime = nextPeriod === 'morning' ? '10:00' : '13:00';
+      const nextTime = nextPeriod === 'morning' ? '08:00' : '13:00';
       const nextDateTime = new Date(now.toDateString() + ' ' + nextTime);
       
       if (nextDateTime <= now) {

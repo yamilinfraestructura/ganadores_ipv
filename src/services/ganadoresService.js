@@ -1,6 +1,7 @@
 import { collection, query, orderBy, onSnapshot, limit, getDocs } from 'firebase/firestore';
 import { db } from './firebase';
 import { readingLimitService } from './readingLimitService';
+import { cacheService } from './cacheService';
 
 // Cache para evitar re-renderizados innecesarios
 let lastGanadores = [];
@@ -9,6 +10,15 @@ let lastCallback = null;
 // Función para obtener ganadores en tiempo real con optimizaciones y control de límites
 export const suscribirseAGanadores = (callback, maxResults = 100) => {
   try {
+    // Verificar caché primero
+    const cacheKey = cacheService.generateKey('ganadores', { maxResults });
+    const cachedData = cacheService.get(cacheKey);
+    
+    if (cachedData) {
+      console.log('📦 Datos obtenidos del caché');
+      callback(cachedData);
+    }
+
     // Verificar límites de lectura antes de hacer la consulta
     const limitCheck = readingLimitService.canRead();
     
@@ -45,6 +55,10 @@ export const suscribirseAGanadores = (callback, maxResults = 100) => {
       if (JSON.stringify(ganadores) !== JSON.stringify(lastGanadores)) {
         lastGanadores = ganadores;
         lastCallback = callback;
+        
+        // Guardar en caché por 2 minutos
+        cacheService.set(cacheKey, ganadores, 2 * 60 * 1000);
+        
         callback(ganadores);
       }
     }, (error) => {

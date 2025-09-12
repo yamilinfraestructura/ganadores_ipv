@@ -21,20 +21,22 @@
 }
 
 .clear-filters-btn {
-  background: #6c757d;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
   color: white;
   border: none;
   padding: 8px 16px;
   border-radius: 6px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
 }
 
 .clear-filters-btn:hover {
-  background: #5a6268;
+  background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
 }
 
 .filters-row {
@@ -78,6 +80,71 @@
   border-color: #004E89;
 }
 
+/* Estilos para modo VIVO */
+.filter-select.live-mode {
+  border-color: #28a745;
+  background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+  box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+  animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.3);
+  }
+}
+
+.live-option {
+  background: #28a745 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+/* Indicador de transmisión en vivo */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  animation: liveGlow 1.5s infinite alternate;
+}
+
+@keyframes liveGlow {
+  from {
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.8);
+  }
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  animation: liveBlink 1s infinite;
+}
+
+@keyframes liveBlink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0.3;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .filters-container {
@@ -112,5 +179,15 @@
   .clear-filters-btn {
     padding: 6px 12px;
     font-size: 0.8rem;
+  }
+  
+  .live-indicator {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .live-dot {
+    width: 6px;
+    height: 6px;
   }
 }
