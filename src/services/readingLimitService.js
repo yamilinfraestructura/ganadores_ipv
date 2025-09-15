@@ -122,17 +122,19 @@ class ReadingLimitService {
     return 'afternoon';
   }
 
-  // Registrar una lectura
-  recordReading() {
+  // Registrar una lectura (o múltiples)
+  recordReading(count = 1) {
     const counters = this.getCounters();
     const currentPeriod = this.getCurrentPeriod();
     
     if (currentPeriod !== 'waiting') {
-      counters.total++;
-      counters[currentPeriod]++;
+      counters.total += count;
+      counters[currentPeriod] += count;
       
       localStorage.setItem(this.storageKeys.readings, JSON.stringify(counters));
       localStorage.setItem(this.storageKeys.currentPeriod, currentPeriod);
+      
+      console.log(`📊 ${count} lectura(s) registrada(s). Total: ${counters.total}, ${currentPeriod}: ${counters[currentPeriod]}`);
     }
   }
 

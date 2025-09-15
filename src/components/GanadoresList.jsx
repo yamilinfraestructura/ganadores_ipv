@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { suscribirseAGanadores } from '../services/ganadoresService';
 import GanadorCard from './GanadorCard';
 import Filters from './Filters';
-import ReadingLimitStatus from './ReadingLimitStatus';
+// import ReadingLimitStatus from './ReadingLimitStatus';
 import ReadingLimitModal from './ReadingLimitModal';
 // import ExportButton from './ExportButton';
 import CacheStats from './CacheStats';
@@ -19,9 +19,20 @@ const GanadoresList = ({ participante, onLogout }) => {
 
   // Memoizar ganadores filtrados para optimizar rendimiento
   const ganadoresFiltrados = useMemo(() => {
+    // Si no hay filtros seleccionados, mostrar todos (modo VIVO)
+    if (!selectedBarrio && !selectedGrupo) {
+      return ganadores;
+    }
+    
+    // Si solo se selecciona barrio O grupo (pero no ambos), no mostrar nada
+    if ((selectedBarrio && !selectedGrupo) || (!selectedBarrio && selectedGrupo)) {
+      return [];
+    }
+    
+    // Si se seleccionan ambos filtros, aplicar filtrado
     return ganadores.filter(ganador => {
-      const barrioMatch = !selectedBarrio || ganador.barrio === selectedBarrio;
-      const grupoMatch = !selectedGrupo || ganador.grupo === selectedGrupo;
+      const barrioMatch = ganador.barrio === selectedBarrio;
+      const grupoMatch = ganador.grupo === selectedGrupo;
       return barrioMatch && grupoMatch;
     });
   }, [ganadores, selectedBarrio, selectedGrupo]);
@@ -108,9 +119,9 @@ const GanadoresList = ({ participante, onLogout }) => {
                 <h2>San Juan - Septiembre 2025</h2>
               </div>
             </div>
-            <div className="institution-info">
+            {/* <div className="institution-info">
               <p>Dirección de TICs - Subsecretaría de Innovación y Comunicación - San Juan Gobierno</p>
-            </div>
+            </div> */}
           </div>
           
           <div className="user-section">
@@ -126,7 +137,7 @@ const GanadoresList = ({ participante, onLogout }) => {
       </header>
 
       <main className="main-content">
-        <ReadingLimitStatus />
+        {/* <ReadingLimitStatus /> */}
         
         <div className="stats-section">
           <div className="stats-grid">

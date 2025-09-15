@@ -3,7 +3,9 @@ class CacheService {
   constructor() {
     this.cache = new Map();
     this.cacheExpiry = new Map();
-    this.defaultTTL = 5 * 60 * 1000; // 5 minutos por defecto
+    this.defaultTTL = 10 * 60 * 1000; // 10 minutos por defecto (aumentado)
+    this.hits = 0;
+    this.misses = 0;
   }
 
   // Generar clave de caché
@@ -24,8 +26,10 @@ class CacheService {
   // Obtener datos del caché
   get(key) {
     if (this.isValid(key)) {
+      this.hits++;
       return this.cache.get(key);
     }
+    this.misses++;
     return null;
   }
 
@@ -56,6 +60,9 @@ class CacheService {
   getStats() {
     return {
       size: this.cache.size,
+      hits: this.hits,
+      misses: this.misses,
+      hitRate: this.hits + this.misses > 0 ? (this.hits / (this.hits + this.misses) * 100).toFixed(2) + '%' : '0%',
       keys: Array.from(this.cache.keys()),
       memoryUsage: this.estimateMemoryUsage()
     };

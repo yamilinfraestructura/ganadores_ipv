@@ -16,6 +16,24 @@ const Filters = ({
   // Verificar si está viendo en vivo (sin filtros)
   const isViewingLive = !selectedBarrio && !selectedGrupo;
 
+  // Manejar cambio de barrio
+  const handleBarrioChange = (barrio) => {
+    onBarrioChange(barrio);
+    // Solo resetear grupo si se deselecciona el barrio (Ver en VIVO)
+    if (!barrio) {
+      onGrupoChange('');
+    }
+  };
+
+  // Manejar cambio de grupo
+  const handleGrupoChange = (grupo) => {
+    onGrupoChange(grupo);
+    // Solo resetear barrio si se deselecciona el grupo (Ver en VIVO)
+    if (!grupo) {
+      onBarrioChange('');
+    }
+  };
+
   return (
     <div className="filters-container">
       <div className="filters-header">
@@ -39,7 +57,7 @@ const Filters = ({
           <select
             id="barrio-filter"
             value={selectedBarrio}
-            onChange={(e) => onBarrioChange(e.target.value)}
+            onChange={(e) => handleBarrioChange(e.target.value)}
             className={`filter-select ${isViewingLive ? 'live-mode' : ''}`}
           >
             <option value="" className="live-option">
@@ -58,7 +76,7 @@ const Filters = ({
           <select
             id="grupo-filter"
             value={selectedGrupo}
-            onChange={(e) => onGrupoChange(e.target.value)}
+            onChange={(e) => handleGrupoChange(e.target.value)}
             className={`filter-select ${isViewingLive ? 'live-mode' : ''}`}
           >
             <option value="" className="live-option">
@@ -77,6 +95,14 @@ const Filters = ({
         <div className="live-indicator">
           <div className="live-dot"></div>
           <span>Transmisión en VIVO - Todos los ganadores</span>
+        </div>
+      )}
+      
+      {/* Mensaje cuando solo se selecciona un filtro */}
+      {((selectedBarrio && !selectedGrupo) || (!selectedBarrio && selectedGrupo)) && (
+        <div className="filter-warning">
+          <div className="warning-icon">⚠️</div>
+          <span>Selecciona TANTO barrio COMO grupo para ver los ganadores filtrados</span>
         </div>
       )}
     </div>

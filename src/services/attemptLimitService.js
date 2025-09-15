@@ -1,7 +1,7 @@
 // Servicio para controlar los intentos de DNI por sesión
 class AttemptLimitService {
   constructor() {
-    this.maxAttempts = 50000;
+    this.maxAttempts = 100000;
     this.storageKey = 'sorteo_ipv_attempts';
     this.sessionKey = 'sorteo_ipv_session';
     
@@ -76,7 +76,7 @@ class AttemptLimitService {
     if (stats.remaining === 0) {
       return {
         title: 'Límite de Intentos Alcanzado',
-        message: 'Has alcanzado el límite máximo de 50,000 intentos por día. Intenta nuevamente mañana.',
+        message: 'Has alcanzado el límite máximo de 100,000 intentos por día. Intenta nuevamente mañana.',
         icon: '🚫'
       };
     }

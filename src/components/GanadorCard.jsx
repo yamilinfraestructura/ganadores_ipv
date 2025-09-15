@@ -105,7 +105,7 @@ const GanadorCard = ({ ganador, index }) => {
         
         {ganador.orderNumber && (
           <div className="info-row">
-            <span className="label">Número de Orden:</span>
+            <span className="label">Número de Sorteo:</span>
             <span className="value">{ganador.orderNumber}</span>
           </div>
         )}

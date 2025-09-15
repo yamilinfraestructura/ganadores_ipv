@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Login from './components/Login';
 import GanadoresList from './components/GanadoresList';
+import Conocenos from './components/Conocenos';
 import './styles/main.css';
 
 function App() {
@@ -15,16 +17,23 @@ function App() {
   };
 
   return (
-    <div className="App">
-      {participante ? (
-        <GanadoresList 
-          participante={participante} 
-          onLogout={handleLogout}
-        />
-      ) : (
-        <Login onLoginSuccess={handleLoginSuccess} />
-      )}
-    </div>
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/conocenos" element={<Conocenos />} />
+          <Route path="/" element={
+            participante ? (
+              <GanadoresList 
+                participante={participante} 
+                onLogout={handleLogout}
+              />
+            ) : (
+              <Login onLoginSuccess={handleLoginSuccess} />
+            )
+          } />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 

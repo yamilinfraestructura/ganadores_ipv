@@ -1,0 +1,844 @@
+.conocenos-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  padding: 20px;
+  position: relative;
+}
+
+.conocenos-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.05) 2px,
+      rgba(255, 255, 255, 0.05) 4px
+    );
+  pointer-events: none;
+}
+
+.conocenos-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F5F5F5;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(255, 140, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-gobierno {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.title-text h1 {
+  color: #333333;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title-text h2 {
+  color: #FF8C00;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.back-button {
+  background: linear-gradient(135deg, #333333 0%, #555555 100%);
+  color: white;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid #FF8C00;
+  font-family: 'Arial', sans-serif;
+}
+
+.back-button:hover {
+  background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+  text-decoration: none;
+  color: white;
+  border-color: #333333;
+}
+
+.conocenos-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.conocenos-card {
+  background: #F5F5F5;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  border: 2px solid rgba(255, 140, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.card-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.card-body {
+  padding: 30px;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  color: #495057;
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.achievements-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  color: #333333;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 35px;
+  padding-bottom: 15px;
+  border-bottom: 4px solid #FF8C00;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 30px;
+  padding: 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 18px;
+  border-left: 6px solid #FF8C00;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 140, 0, 0.1);
+}
+
+.achievement-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(255, 140, 0, 0.2);
+  border-left-color: #333333;
+  border-color: #FF8C00;
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.achievement-content {
+  flex: 1;
+}
+
+.achievement-content h5 {
+  color: #333333;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+  font-family: 'Arial', sans-serif;
+}
+
+.achievement-period {
+  color: #FF8C00;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 18px 0;
+  font-style: italic;
+  font-family: 'Arial', sans-serif;
+}
+
+.achievement-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.achievement-list li {
+  color: #333333;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  font-family: 'Arial', sans-serif;
+}
+
+.achievement-list li strong {
+  color: #FF8C00;
+  font-weight: 700;
+}
+
+.contact-info {
+  background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  border: 3px solid #333333;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.contact-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.contact-info h4 {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.contact-info p {
+  color: white;
+  font-size: 1.1rem;
+  margin: 12px 0;
+  font-weight: 600;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* Sección de Tecnologías */
+.technologies-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 18px;
+  border: 2px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tech-title {
+  color: #333333;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 25px 0;
+  font-family: 'Arial', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tech-carousel-container {
+  position: relative;
+}
+
+.tech-carousel {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #FF8C00 #f0f0f0;
+}
+
+.scroll-indicator {
+  display: none;
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 140, 0, 0.9);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(255, 140, 0, 0.2);
+  animation: scrollPulse 3s infinite;
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+}
+
+.scroll-text {
+  margin-right: 5px;
+}
+
+.scroll-arrow {
+  font-size: 1rem;
+  animation: scrollBounce 1.5s infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1.02);
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+.tech-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tech-carousel::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.tech-carousel::-webkit-scrollbar-thumb {
+  background: #FF8C00;
+  border-radius: 4px;
+}
+
+.tech-carousel::-webkit-scrollbar-thumb:hover {
+  background: #FFA500;
+}
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 20px 15px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 15px;
+  border: 2px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tech-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.2);
+  border-color: #FF8C00;
+  background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+}
+
+.tech-logo {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tech-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.tech-item:hover .tech-logo {
+  transform: scale(1.1);
+}
+
+/* Estilos específicos para cada tecnología */
+.js-logo {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #333333;
+  font-weight: 700;
+  font-size: 1.2rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.react-logo {
+  background: linear-gradient(135deg, #61DAFB 0%, #21D4FD 100%);
+  color: #333333;
+}
+
+.node-logo {
+  background: linear-gradient(135deg, #339933 0%, #4CAF50 100%);
+  color: white;
+}
+
+.sqlite-logo {
+  background: linear-gradient(135deg, #003B57 0%, #0056B3 100%);
+  color: white;
+}
+
+.mysql-logo {
+  background: linear-gradient(135deg, #00758F 0%, #F29111 100%);
+  color: white;
+}
+
+.supabase-logo {
+  background: linear-gradient(135deg, #1F9A5C 0%, #0D5D3A 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.4rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.firebase-logo {
+  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+  color: white;
+}
+
+.synology-logo {
+  background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.3rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.qnap-logo {
+  background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.4rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.flutter-logo, .dart-logo {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 8px;
+}
+
+.tech-name {
+  color: #333333;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  white-space: nowrap;
+}
+
+/* Sección de Próximos Proyectos */
+.upcoming-projects-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 18px;
+  border: 2px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.project-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 140, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.project-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 140, 0, 0.15);
+  border-color: #FF8C00;
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.project-icon {
+  font-size: 2.5rem;
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.project-content {
+  flex: 1;
+}
+
+.project-content h5 {
+  color: #333333;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.project-description {
+  color: #666666;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Animación de scroll automático */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.tech-carousel:hover {
+  animation-play-state: paused;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .conocenos-container {
+    padding: 15px;
+  }
+  
+  .conocenos-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .logo-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .title-text h1 {
+    font-size: 1.6rem;
+  }
+  
+  .title-text h2 {
+    font-size: 1rem;
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .achievement-item {
+    flex-direction: column;
+    text-align: left;
+    gap: 15px;
+  }
+  
+  .achievement-icon {
+    font-size: 2rem;
+    margin-top: 0;
+  }
+  
+  .achievement-content h5 {
+    font-size: 1.2rem;
+  }
+  
+  .achievement-list {
+    padding-left: 15px;
+  }
+  
+  .technologies-section {
+    padding: 20px;
+    margin-top: 30px;
+  }
+  
+  .tech-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  
+  .tech-item {
+    min-width: 100px;
+    padding: 15px 10px;
+  }
+  
+  .tech-logo {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .tech-logo img {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .js-logo {
+    font-size: 1rem;
+  }
+  
+  .supabase-logo, .synology-logo, .qnap-logo {
+    font-size: 1.1rem;
+  }
+  
+  .tech-name {
+    font-size: 0.8rem;
+  }
+  
+  .upcoming-projects-section {
+    margin-top: 30px;
+    padding: 20px;
+  }
+  
+  .project-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .project-icon {
+    font-size: 2rem;
+    min-width: 50px;
+    height: 50px;
+  }
+  
+  .project-content h5 {
+    font-size: 1rem;
+  }
+  
+  .project-description {
+    font-size: 0.9rem;
+  }
+  
+  .scroll-indicator {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .conocenos-container {
+    padding: 10px;
+  }
+  
+  .conocenos-header {
+    padding: 15px;
+  }
+  
+  .logo-gobierno {
+    height: 50px;
+  }
+  
+  .title-text h1 {
+    font-size: 1.4rem;
+  }
+  
+  .title-text h2 {
+    font-size: 0.9rem;
+  }
+  
+  .back-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .card-body {
+    padding: 15px;
+  }
+  
+  .intro-text {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+  
+  .service-icon {
+    font-size: 2.5rem;
+  }
+  
+  .service-item h4 {
+    font-size: 1.1rem;
+  }
+  
+  .service-item p {
+    font-size: 0.9rem;
+  }
+  
+  .technologies-section {
+    padding: 15px;
+    margin-top: 25px;
+  }
+  
+  .achievement-item {
+    text-align: left;
+    padding: 20px;
+  }
+  
+  .achievement-content h5 {
+    font-size: 1.1rem;
+  }
+  
+  .achievement-list {
+    padding-left: 10px;
+  }
+  
+  .tech-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+  
+  .tech-item {
+    min-width: 80px;
+    padding: 12px 8px;
+  }
+  
+  .tech-logo {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    width: 45px;
+    height: 45px;
+  }
+  
+  .tech-logo img {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .js-logo {
+    font-size: 0.9rem;
+  }
+  
+  .supabase-logo, .synology-logo, .qnap-logo {
+    font-size: 1rem;
+  }
+  
+  .tech-name {
+    font-size: 0.75rem;
+  }
+  
+  .upcoming-projects-section {
+    margin-top: 25px;
+    padding: 15px;
+  }
+  
+  .project-item {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .project-icon {
+    font-size: 1.8rem;
+    min-width: 45px;
+    height: 45px;
+  }
+  
+  .project-content h5 {
+    font-size: 0.95rem;
+  }
+  
+  .project-description {
+    font-size: 0.85rem;
+  }
+  
+  .scroll-indicator {
+    display: block;
+    right: 3px;
+    padding: 3px 6px;
+    font-size: 0.6rem;
+    opacity: 0.8;
+  }
+  
+  .scroll-text {
+    margin-right: 3px;
+  }
+  
+  .scroll-arrow {
+    font-size: 0.9rem;
+  }
+}

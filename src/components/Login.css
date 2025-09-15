@@ -195,3 +195,50 @@
     font-size: 0.8rem;
   }
 }
+
+/* Promoción TICs */
+.tics-promo {
+  margin-top: 20px;
+  text-align: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.tics-promo p {
+  margin: 0;
+  color: #495057;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.conocenos-link {
+  color: #004E89;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.conocenos-link:hover {
+  color: #FF6B35;
+  border-bottom-color: #FF6B35;
+  text-decoration: none;
+}
+
+.conocenos-link:active {
+  transform: translateY(1px);
+}
+
+/* Responsive para promoción TICs */
+@media (max-width: 480px) {
+  .tics-promo {
+    margin-top: 15px;
+    padding: 12px;
+  }
+  
+  .tics-promo p {
+    font-size: 0.85rem;
+  }
+}

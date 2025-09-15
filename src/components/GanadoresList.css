@@ -116,6 +116,13 @@
   margin-bottom: 20px;
 }
 
+/* Ocultar estadísticas en móviles */
+@media (max-width: 768px) {
+  .stats-section {
+    display: none;
+  }
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

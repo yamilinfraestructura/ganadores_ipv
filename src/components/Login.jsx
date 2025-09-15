@@ -80,9 +80,9 @@ const Login = ({ onLoginSuccess }) => {
               <h2>San Juan - Septiembre 2025</h2>
             </div>
           </div>
-          <div className="institution-info">
+          {/* <div className="institution-info">
             <p>Servicio Desarrollado por la Dirección de TICs - Ministerio de Infraestructura, Agua y Energía</p>
-          </div>
+          </div> */}
         </div>
         
         <form onSubmit={handleSubmit} className="login-form">
@@ -102,11 +102,11 @@ const Login = ({ onLoginSuccess }) => {
           
           {error && <div className="error-message">{error}</div>}
           
-          <div className="attempts-info">
+          {/* <div className="attempts-info">
             <small>
               Intentos restantes: {attemptStats.remaining} de {attemptStats.max}
             </small>
-          </div>
+          </div> */}
           
           <button 
             type="submit" 
@@ -115,6 +115,13 @@ const Login = ({ onLoginSuccess }) => {
           >
             {loading ? 'Verificando...' : 'Acceder al Sorteo'}
           </button>
+          
+          <div className="tics-promo">
+            <p>
+              Este servicio es brindado por la dirección de TICs - 
+              <a href="/conocenos" className="conocenos-link">Conócenos</a>
+            </p>
+          </div>
         </form>
       </div>
     </div>
